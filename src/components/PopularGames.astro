@@ -1,0 +1,87 @@
+---
+import { Image } from '@unpic/astro';
+
+const games = [
+  {
+    title: 'Shadow Realm',
+    studio: 'Phantom Studios',
+    image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=280&h=360&fit=crop',
+    price: '$29.99',
+    rating: '4.8',
+    featured: false,
+  },
+  {
+    title: 'Velocity Rush',
+    studio: 'Turbo Games',
+    image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=280&h=360&fit=crop',
+    price: '$19.99',
+    rating: '4.6',
+    featured: false,
+  },
+  {
+    title: 'Digital Legends',
+    studio: 'by Neon Forge',
+    image: 'https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=380&h=480&fit=crop',
+    price: '$49.99',
+    rating: '4.9',
+    featured: true,
+  },
+  {
+    title: 'Warzone Echo',
+    studio: 'Iron Pixel',
+    image: 'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=280&h=360&fit=crop',
+    price: '$34.99',
+    rating: '4.7',
+    featured: false,
+  },
+  {
+    title: 'Nova Frontier',
+    studio: 'Star Nexus',
+    image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=280&h=360&fit=crop',
+    price: '$24.99',
+    rating: '4.5',
+    featured: false,
+  },
+];
+---
+
+<section class="py-20 relative" id="popular">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="section-title">Popular This We ek</h2>
+
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 lg:gap-6 items-end">
+      {games.map(game => (
+        <div
+          class:list={[
+            'glass-card glass-card-hover rounded-2xl overflow-hidden group',
+            game.featured ? 'col-span-2 md:col-span-1 md:row-span-1 md:scale-110 md:z-10' : '',
+          ]}
+        >
+          <div class="relative overflow-hidden">
+            <Image
+              src={game.image}
+              alt={`${game.title} game cover by ${game.studio}`}
+              width={game.featured ? 380 : 280}
+              height={game.featured ? 320 : 240}
+              layout="constrained"
+              class="w-full h-48 sm:h-56 object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div class="absolute top-3 right-3 glass-card px-2 py-1 rounded-lg">
+              <span class="text-xs text-accent-cyan font-bold">⭐ {game.rating}</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="text-white font-heading font-bold text-sm mb-1">{game.title}</h3>
+            <p class="text-gray-400 text-xs mb-3">{game.studio}</p>
+            <div class="flex justify-between items-center">
+              <span class="text-accent-cyan font-bold text-sm">{game.price}</span>
+              {game.featured && (
+                <button class="btn-primary text-xs px-3 py-1.5">Buy Now</button>
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import HeroSection from '../components/HeroSection.astro';
+import PartnersBar from '../components/PartnersBar.astro';
+import PopularGames from '../components/PopularGames.astro';
+import TopPlayers from '../components/TopPlayers.astro';
+import ExploreCategories from '../components/ExploreCategories.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<MainLayout
+  title="PLAY Gaming | Discover, Collect and Play Epic Games"
+  description="The world's largest digital marketplace for gamers. Discover 27K+ games, compete with 20K+ players, and support 7K+ studios. Join the gaming revolution today."
+>
+  <Navbar />
+  <main id="main-content">
+    <HeroSection />
+    <PartnersBar />
+    <PopularGames />
+    <TopPlayers />
+    <ExploreCategories />
+    <CTABanner />
+  </main>
+  <Footer />
+</MainLayout>

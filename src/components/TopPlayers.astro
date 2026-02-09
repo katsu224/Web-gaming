@@ -1,0 +1,39 @@
+---
+const topPlayers = [
+  { name: 'Leighton Kramer', score: '270.7 Eth', rank: 1, color: 'from-purple-500 to-cyan-400' },
+  { name: 'Myrtle Anand', score: '245.1 Eth', rank: 2, color: 'from-cyan-400 to-blue-500' },
+  { name: 'Bowie Higgins', score: '223.7 Eth', rank: 3, color: 'from-pink-500 to-purple-500' },
+  { name: 'Seline Fuentes', score: '187.7 Eth', rank: 4, color: 'from-blue-500 to-indigo-500' },
+  { name: 'Sophie Morton', score: '200.6 Eth', rank: 5, color: 'from-green-400 to-cyan-400' },
+  { name: 'Jeremy Barth', score: '267.9 Eth', rank: 6, color: 'from-yellow-400 to-orange-500' },
+  { name: 'Amelia Griffith', score: '304.1 Eth', rank: 7, color: 'from-red-400 to-pink-500' },
+  { name: 'Indiana Hart', score: '189.5 Eth', rank: 8, color: 'from-indigo-400 to-purple-500' },
+  { name: 'Diego Bentley', score: '290.7 Eth', rank: 9, color: 'from-teal-400 to-blue-500' },
+  { name: 'Daley Andrews', score: '184.6 Eth', rank: 10, color: 'from-orange-400 to-red-400' },
+];
+
+const row1 = topPlayers.slice(0, 5);
+const row2 = topPlayers.slice(5, 10);
+---
+
+<section class="py-20 relative" id="top-players">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="section-title">Top Sellers</h2>
+
+    <div class="space-y-4">
+      {[row1, row2].map(row => (
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+          {row.map(player => (
+            <div class="glass-card glass-card-hover p-4 rounded-xl flex items-center gap-3">
+              <div class:list={['w-11 h-11 rounded-full bg-gradient-to-br flex-shrink-0', player.color]} />
+              <div class="min-w-0">
+                <h3 class="text-white text-sm font-semibold truncate">{player.name}</h3>
+                <p class="text-accent-cyan text-xs font-bold">{player.score}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

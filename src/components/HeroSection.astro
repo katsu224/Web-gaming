@@ -1,0 +1,129 @@
+---
+import { Image } from '@unpic/astro';
+
+const stats = [
+  { value: '27K+', label: 'Games' },
+  { value: '20K+', label: 'Players' },
+  { value: '7K+', label: 'Studios' },
+];
+
+const activeUsers = [
+  { color: 'bg-purple-500' },
+  { color: 'bg-cyan-400' },
+  { color: 'bg-pink-500' },
+  { color: 'bg-blue-500' },
+];
+
+const featuredGames = [
+  {
+    title: 'Cyberstrike',
+    image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=300&h=200&fit=crop',
+    price: '2.4 ETH',
+    timeLeft: '1h 20m 35s',
+  },
+  {
+    title: 'Neon Horizon',
+    image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=300&h=200&fit=crop',
+    price: '32.4 ETH',
+    timeLeft: null,
+  },
+];
+---
+
+<section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden" id="hero">
+  <!-- Background effects -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-600/20 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent-cyan/10 rounded-full blur-[100px]"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Left: Content -->
+      <div class="animate-slide-up">
+        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+          Discover, Collect<br/>
+          and Play <span class="gradient-text">Epic Games</span>
+        </h1>
+        <p class="text-gray-400 text-lg mb-8 max-w-lg leading-relaxed">
+          The world's largest digital marketplace for gamers and studios. Discover, buy, and compete in the most immersive gaming experiences.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-4 mb-10">
+          <a href="#popular" class="btn-primary inline-flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            Discover
+          </a>
+          <a href="#categories" class="btn-secondary inline-flex items-center gap-2">
+            Create
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex gap-6 mb-8">
+          {stats.map(stat => (
+            <div class="text-center">
+              <div class="glass-card px-5 py-3 rounded-xl">
+                <div class="text-xl font-bold text-accent-cyan font-heading">{stat.value}</div>
+                <div class="text-xs text-gray-400 mt-1">{stat.label}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Active Users -->
+        <div class="flex items-center gap-3">
+          <div class="flex -space-x-2">
+            {activeUsers.map(user => (
+              <div class:list={['w-8 h-8 rounded-full border-2 border-dark-900', user.color]} />
+            ))}
+          </div>
+          <span class="text-sm text-gray-400">
+            <span class="text-white font-semibold">40k+</span> Active Users
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Hero Visual + Featured Cards -->
+      <div class="relative lg:pl-8">
+        <!-- Hero Image -->
+        <div class="relative animate-float">
+          <img
+            src="/hero-gaming.webp"
+            alt="Futuristic 3D gaming controller with neon cyan and purple lighting"
+            width="500"
+            height="500"
+            class="w-full max-w-md mx-auto drop-shadow-2xl rounded-2xl"
+            loading="eager"
+          />
+        </div>
+
+        <!-- Featured Game Cards -->
+        <div class="absolute bottom-4 left-0 right-0 flex justify-between px-4 gap-4">
+          {featuredGames.map(game => (
+            <div class="glass-card p-3 rounded-xl flex-1 glass-card-hover">
+              <Image
+                src={game.image}
+                alt={`${game.title} featured game artwork`}
+                width={140}
+                height={90}
+                layout="constrained"
+                class="w-full h-20 object-cover rounded-lg mb-2"
+              />
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-white font-medium">{game.title}</span>
+                <span class="text-xs text-accent-cyan font-bold">{game.price}</span>
+              </div>
+              {game.timeLeft && (
+                <div class="text-[10px] text-gray-400 mt-1">⏰ {game.timeLeft}</div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

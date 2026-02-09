@@ -1,0 +1,23 @@
+---
+const partners = [
+  'PlayStation',
+  'Steam',
+  'Epic Games',
+  'Xbox',
+  'Nintendo',
+  'Ubisoft',
+  'EA Games',
+];
+---
+
+<section class="py-10 border-y border-white/5 bg-dark-900/50" aria-label="Gaming partners">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between gap-8 overflow-x-auto scrollbar-hide py-2">
+      {partners.map(partner => (
+        <div class="flex-shrink-0 text-gray-500 hover:text-gray-300 transition-colors cursor-default">
+          <span class="text-sm font-bold tracking-wider uppercase whitespace-nowrap">{partner}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
