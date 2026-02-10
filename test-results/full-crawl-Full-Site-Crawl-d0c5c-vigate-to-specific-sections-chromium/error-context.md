@@ -1,0 +1,340 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - navigation "Main navigation" [ref=e4]:
+      - link "PLAY Gaming Home" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6]: PLAY
+        - generic [ref=e7]: GAMING
+      - list [ref=e8]:
+        - listitem [ref=e9]:
+          - link "Home" [ref=e10] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=e11]:
+          - link "Explore" [ref=e12] [cursor=pointer]:
+            - /url: "#popular"
+        - listitem [ref=e13]:
+          - link "Categories" [ref=e14] [cursor=pointer]:
+            - /url: "#categories"
+        - listitem [ref=e15]:
+          - link "Players" [ref=e16] [cursor=pointer]:
+            - /url: "#top-players"
+        - listitem [ref=e17]:
+          - link "Community" [ref=e18] [cursor=pointer]:
+            - /url: "#community"
+      - generic [ref=e19]:
+        - button "Search games" [ref=e20] [cursor=pointer]:
+          - img [ref=e21]
+          - text: Search
+        - link "Register" [ref=e24] [cursor=pointer]:
+          - /url: "#community"
+  - main [ref=e25]:
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - heading "Discover, Collect and Play Epic Games" [level=1] [ref=e30]:
+          - text: Discover, Collect
+          - text: and Play Epic Games
+        - paragraph [ref=e31]: The world's largest digital marketplace for gamers and studios. Discover, buy, and compete in the most immersive gaming experiences.
+        - generic [ref=e32]:
+          - link "Discover" [ref=e33] [cursor=pointer]:
+            - /url: "#popular"
+            - img [ref=e34]
+            - text: Discover
+          - link "Create" [ref=e36] [cursor=pointer]:
+            - /url: "#categories"
+        - generic [ref=e37]:
+          - generic [ref=e39]:
+            - generic [ref=e40]: 27K+
+            - generic [ref=e41]: Games
+          - generic [ref=e43]:
+            - generic [ref=e44]: 20K+
+            - generic [ref=e45]: Players
+          - generic [ref=e47]:
+            - generic [ref=e48]: 7K+
+            - generic [ref=e49]: Studios
+        - generic [ref=e56]: 40k+ Active Users
+      - generic [ref=e57]:
+        - img "Futuristic 3D gaming controller with neon cyan and purple lighting" [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]:
+            - img "Cyberstrike featured game artwork" [ref=e62]
+            - generic [ref=e63]:
+              - generic [ref=e64]: Cyberstrike
+              - generic [ref=e65]: 2.4 ETH
+            - generic [ref=e66]: ⏰ 1h 20m 35s
+          - generic [ref=e67]:
+            - img "Neon Horizon featured game artwork" [ref=e68]
+            - generic [ref=e69]:
+              - generic [ref=e70]: Neon Horizon
+              - generic [ref=e71]: 32.4 ETH
+    - region "Gaming partners" [ref=e72]:
+      - generic [ref=e74]:
+        - generic [ref=e75]: PlayStation
+        - generic [ref=e76]: Steam
+        - generic [ref=e77]: Epic Games
+        - generic [ref=e78]: Xbox
+        - generic [ref=e79]: Nintendo
+        - generic [ref=e80]: Ubisoft
+        - generic [ref=e81]: EA Games
+    - generic [ref=e83]:
+      - heading "Popular This We ek" [level=2] [ref=e84]
+      - generic [ref=e85]:
+        - generic [ref=e86]:
+          - generic [ref=e87]:
+            - img "Shadow Realm game cover by Phantom Studios" [ref=e88]
+            - generic [ref=e89]: ⭐ 4.8
+          - generic [ref=e90]:
+            - heading "Shadow Realm" [level=3] [ref=e91]
+            - paragraph [ref=e92]: Phantom Studios
+            - generic [ref=e94]: $29.99
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - img "Velocity Rush game cover by Turbo Games" [ref=e97]
+            - generic [ref=e98]: ⭐ 4.6
+          - generic [ref=e99]:
+            - heading "Velocity Rush" [level=3] [ref=e100]
+            - paragraph [ref=e101]: Turbo Games
+            - generic [ref=e103]: $19.99
+        - generic [ref=e104]:
+          - generic [ref=e105]:
+            - img "Digital Legends game cover by by Neon Forge" [ref=e106]
+            - generic [ref=e107]: ⭐ 4.9
+          - generic [ref=e108]:
+            - heading "Digital Legends" [level=3] [ref=e109]
+            - paragraph [ref=e110]: by Neon Forge
+            - generic [ref=e111]:
+              - generic [ref=e112]: $49.99
+              - button "Buy Now" [ref=e113] [cursor=pointer]
+        - generic [ref=e114]:
+          - generic [ref=e115]:
+            - img "Warzone Echo game cover by Iron Pixel" [ref=e116]
+            - generic [ref=e117]: ⭐ 4.7
+          - generic [ref=e118]:
+            - heading "Warzone Echo" [level=3] [ref=e119]
+            - paragraph [ref=e120]: Iron Pixel
+            - generic [ref=e122]: $34.99
+        - generic [ref=e123]:
+          - generic [ref=e124]:
+            - img "Nova Frontier game cover by Star Nexus" [ref=e125]
+            - generic [ref=e126]: ⭐ 4.5
+          - generic [ref=e127]:
+            - heading "Nova Frontier" [level=3] [ref=e128]
+            - paragraph [ref=e129]: Star Nexus
+            - generic [ref=e131]: $24.99
+    - generic [ref=e133]:
+      - heading "Top Sellers" [level=2] [ref=e134]
+      - generic [ref=e135]:
+        - generic [ref=e136]:
+          - generic [ref=e139]:
+            - heading "Leighton Kramer" [level=3] [ref=e140]
+            - paragraph [ref=e141]: 270.7 Eth
+          - generic [ref=e144]:
+            - heading "Myrtle Anand" [level=3] [ref=e145]
+            - paragraph [ref=e146]: 245.1 Eth
+          - generic [ref=e149]:
+            - heading "Bowie Higgins" [level=3] [ref=e150]
+            - paragraph [ref=e151]: 223.7 Eth
+          - generic [ref=e154]:
+            - heading "Seline Fuentes" [level=3] [ref=e155]
+            - paragraph [ref=e156]: 187.7 Eth
+          - generic [ref=e159]:
+            - heading "Sophie Morton" [level=3] [ref=e160]
+            - paragraph [ref=e161]: 200.6 Eth
+        - generic [ref=e162]:
+          - generic [ref=e165]:
+            - heading "Jeremy Barth" [level=3] [ref=e166]
+            - paragraph [ref=e167]: 267.9 Eth
+          - generic [ref=e170]:
+            - heading "Amelia Griffith" [level=3] [ref=e171]
+            - paragraph [ref=e172]: 304.1 Eth
+          - generic [ref=e175]:
+            - heading "Indiana Hart" [level=3] [ref=e176]
+            - paragraph [ref=e177]: 189.5 Eth
+          - generic [ref=e180]:
+            - heading "Diego Bentley" [level=3] [ref=e181]
+            - paragraph [ref=e182]: 290.7 Eth
+          - generic [ref=e185]:
+            - heading "Daley Andrews" [level=3] [ref=e186]
+            - paragraph [ref=e187]: 184.6 Eth
+    - generic [ref=e189]:
+      - heading "Explore Games" [level=2] [ref=e190]
+      - generic [ref=e191]:
+        - link "Action game category preview 1 Action game category preview 2 Action game category preview 3 Action game category preview 4 Action 15 Games" [ref=e192] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=e193]:
+            - img "Action game category preview 1" [ref=e194]
+            - img "Action game category preview 2" [ref=e195]
+            - img "Action game category preview 3" [ref=e196]
+            - img "Action game category preview 4" [ref=e197]
+          - generic [ref=e198]:
+            - heading "Action" [level=3] [ref=e199]
+            - generic [ref=e200]: 15 Games
+        - link "RPG game category preview 1 RPG game category preview 2 RPG game category preview 3 RPG game category preview 4 RPG 12 Games" [ref=e201] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=e202]:
+            - img "RPG game category preview 1" [ref=e203]
+            - img "RPG game category preview 2" [ref=e204]
+            - img "RPG game category preview 3" [ref=e205]
+            - img "RPG game category preview 4" [ref=e206]
+          - generic [ref=e207]:
+            - heading "RPG" [level=3] [ref=e208]
+            - generic [ref=e209]: 12 Games
+        - link "Strategy game category preview 1 Strategy game category preview 2 Strategy game category preview 3 Strategy game category preview 4 Strategy 10 Games" [ref=e210] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=e211]:
+            - img "Strategy game category preview 1" [ref=e212]
+            - img "Strategy game category preview 2" [ref=e213]
+            - img "Strategy game category preview 3" [ref=e214]
+            - img "Strategy game category preview 4" [ref=e215]
+          - generic [ref=e216]:
+            - heading "Strategy" [level=3] [ref=e217]
+            - generic [ref=e218]: 10 Games
+        - link "Sports game category preview 1 Sports game category preview 2 Sports game category preview 3 Sports game category preview 4 Sports 11 Games" [ref=e219] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=e220]:
+            - img "Sports game category preview 1" [ref=e221]
+            - img "Sports game category preview 2" [ref=e222]
+            - img "Sports game category preview 3" [ref=e223]
+            - img "Sports game category preview 4" [ref=e224]
+          - generic [ref=e225]:
+            - heading "Sports" [level=3] [ref=e226]
+            - generic [ref=e227]: 11 Games
+        - link "Puzzle game category preview 1 Puzzle game category preview 2 Puzzle game category preview 3 Puzzle game category preview 4 Puzzle 8 Games" [ref=e228] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=e229]:
+            - img "Puzzle game category preview 1" [ref=e230]
+            - img "Puzzle game category preview 2" [ref=e231]
+            - img "Puzzle game category preview 3" [ref=e232]
+            - img "Puzzle game category preview 4" [ref=e233]
+          - generic [ref=e234]:
+            - heading "Puzzle" [level=3] [ref=e235]
+            - generic [ref=e236]: 8 Games
+        - link "Horror game category preview 1 Horror game category preview 2 Horror game category preview 3 Horror game category preview 4 Horror 9 Games" [ref=e237] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=e238]:
+            - img "Horror game category preview 1" [ref=e239]
+            - img "Horror game category preview 2" [ref=e240]
+            - img "Horror game category preview 3" [ref=e241]
+            - img "Horror game category preview 4" [ref=e242]
+          - generic [ref=e243]:
+            - heading "Horror" [level=3] [ref=e244]
+            - generic [ref=e245]: 9 Games
+    - generic [ref=e250]:
+      - heading "Join Us to Discover, Play and Collect Epic Games" [level=2] [ref=e251]:
+        - text: Join Us to Discover, Play
+        - text: and Collect Epic Games
+      - paragraph [ref=e252]: Be part of the largest gaming community. Get early access to new releases, exclusive rewards, and compete with the best.
+      - link "Join Community" [ref=e253] [cursor=pointer]:
+        - /url: "#"
+  - contentinfo [ref=e254]:
+    - generic [ref=e255]:
+      - generic [ref=e256]:
+        - generic [ref=e257]:
+          - link "PLAY Gaming Home" [ref=e258] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e259]: PLAY
+            - generic [ref=e260]: GAMING
+          - paragraph [ref=e261]: The world's largest digital marketplace for gamers. Discover, buy, and compete in the most immersive gaming experiences.
+          - generic [ref=e262]:
+            - link "Follow us on X" [ref=e263] [cursor=pointer]:
+              - /url: "#"
+              - text: X
+            - link "Follow us on Instagram" [ref=e264] [cursor=pointer]:
+              - /url: "#"
+              - text: IG
+            - link "Follow us on Facebook" [ref=e265] [cursor=pointer]:
+              - /url: "#"
+              - text: FB
+            - link "Join our Discord" [ref=e266] [cursor=pointer]:
+              - /url: "#"
+              - text: DC
+        - generic [ref=e267]:
+          - heading "Explore" [level=3] [ref=e268]
+          - list [ref=e269]:
+            - listitem [ref=e270]:
+              - link "Action" [ref=e271] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e272]:
+              - link "RPG" [ref=e273] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e274]:
+              - link "Strategy" [ref=e275] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e276]:
+              - link "Sports" [ref=e277] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e278]:
+              - link "Puzzle" [ref=e279] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=e280]:
+          - heading "My Account" [level=3] [ref=e281]
+          - list [ref=e282]:
+            - listitem [ref=e283]:
+              - link "My Profile" [ref=e284] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e285]:
+              - link "My Collection" [ref=e286] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e287]:
+              - link "My Favorites" [ref=e288] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e289]:
+              - link "Account Settings" [ref=e290] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=e291]:
+          - heading "Resources" [level=3] [ref=e292]
+          - list [ref=e293]:
+            - listitem [ref=e294]:
+              - link "Help Center" [ref=e295] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e296]:
+              - link "Partners" [ref=e297] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e298]:
+              - link "Suggestions" [ref=e299] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e300]:
+              - link "Newsletter" [ref=e301] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=e302]:
+          - heading "Company" [level=3] [ref=e303]
+          - list [ref=e304]:
+            - listitem [ref=e305]:
+              - link "About" [ref=e306] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e307]:
+              - link "Careers" [ref=e308] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e309]:
+              - link "Ranking" [ref=e310] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e311]:
+              - link "Activity" [ref=e312] [cursor=pointer]:
+                - /url: "#"
+      - generic [ref=e313]:
+        - paragraph [ref=e314]: © 2026 PLAY Gaming. All rights reserved.
+        - generic [ref=e315]:
+          - link "Privacy Policy" [ref=e316] [cursor=pointer]:
+            - /url: "#"
+          - link "Terms of Service" [ref=e317] [cursor=pointer]:
+            - /url: "#"
+  - generic [ref=e320]:
+    - button "Menu" [ref=e321]:
+      - img [ref=e323]
+      - generic: Menu
+    - button "Inspect" [ref=e327]:
+      - img [ref=e329]
+      - generic: Inspect
+    - button "Audit" [ref=e331]:
+      - generic [ref=e332]:
+        - img [ref=e333]
+        - img [ref=e336]
+      - generic: Audit
+    - button "Settings" [ref=e339]:
+      - img [ref=e341]
+      - generic: Settings
+```

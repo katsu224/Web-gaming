@@ -192,9 +192,35 @@ const Tag = href ? 'a' : 'button';
 </Tag>
 ```
 
-## 4. Image Performance Strategy
+## 5. Image Performance Strategy
 
-### Loading Priority
+### 5.1 Placeholder Protocol (No Assets Provided)
+
+Si el `architecture-manifest.json` indica `assets_available: "none"` o "stock_only", **NO GENERAR IMÁGENES CON AI**. Usar URLs directas de Unsplash con IDs estables.
+
+```astro
+<!-- ✅ USAR: URL pública directa (calidad alta, sin auth) -->
+<img
+  src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80"
+  alt="Pizza hero background"
+  class="w-full h-full object-cover"
+  loading="eager"
+/>
+
+<!-- ❌ NO USAR: -->
+<!-- - placeholders feos (via.placeholder.com) -->
+<!-- - rutas locales inexistentes (@assets/images/fake.jpg) -->
+<!-- - Prompt a Gemini para hacer imagen -->
+```
+
+**Domains permitidos para placeholders:**
+
+- Unsplash (`images.unsplash.com`)
+- Pexels (`images.pexels.com`)
+
+**(Nota:** Si usas `<Image />` component de Astro con remote URLs, recuerda avisar para agregar el dominio a `astro.config.mjs` image.domains).
+
+### 5.2 Loading Priority
 
 ```astro
 ---

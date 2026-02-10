@@ -1,11 +1,204 @@
 ---
 name: skill-qa-testing-engineer
-description: Implement quality assurance with Vitest (unit/integration) and Playwright (E2E/visual regression). Use when writing tests for components, validating critical user flows (form submission, navigation), comparing visual output against reference designs, or mocking API responses for loading/error states. Triggers on requests like "write tests for this component", "test the contact form", "set up E2E tests", "add visual regression", "mock the API response", "verify the happy path".
+description: "Tu misión es garantizar la calidad total. Lee specs-funcionales.md. Genera scripts de Playwright que naveguen por todas las rutas del proyecto. Prueba cada botón, formulario y enlace. Captura errores de consola, errores de red y discrepancias lógicas. Si encuentras errores, documenta cada uno en error-log.md con: Ubicación, Error detectado, y Comportamiento esperado. Triggers: 'run tests', 'test the page', 'check quality', 'verify the build', 'find bugs'."
 ---
 
-# Skill QA Testing Engineer (Garantia de Calidad)
+# Skill QA Testing Engineer (Garantía de Calidad Total)
 
-Implement Vitest for unit/integration tests and Playwright for E2E and visual regression. Every critical path is tested before launch.
+**Misión**: Garantizar calidad total. Lee `specs-funcionales.md`, genera tests automáticos, navega todas las rutas, captura todo error, y documenta hallazgos en `error-log.md`.
+
+## Workflow Completo
+
+```
+specs-funcionales.md (INPUT)
+         │
+         ▼
+┌────────────────────────────┐
+│  FASE 0: LEER SPECS        │
+│  Parsear INT-XXX, selectores│
+│  y comportamientos esperados│
+└──────────┬─────────────────┘
+           │
+           ▼
+┌────────────────────────────┐
+│  FASE 1: GENERAR TESTS     │
+│  1 test por cada INT-XXX   │
+│  + full-site crawl         │
+└──────────┬─────────────────┘
+           │
+           ▼
+┌────────────────────────────┐
+│  FASE 2: EJECUTAR          │
+│  Playwright + Vitest       │
+│  Capturar console + network│
+└──────────┬─────────────────┘
+           │
+           ▼
+┌────────────────────────────┐
+│  FASE 3: DOCUMENTAR        │
+│  error-log.md (OUTPUT)     │
+│  → Input para auto-fixer   │
+└────────────────────────────┘
+```
+
+---
+
+## Fase 0 — Leer specs-funcionales.md
+
+**OBLIGATORIO** antes de escribir cualquier test.
+
+### Proceso
+
+1. Leer `specs-funcionales.md` del proyecto (generado por `skill-project-architect`)
+2. Por cada spec `INT-XXX` / `NAV-XXX` / `FORM-XXX` / etc., extraer:
+   - **Trigger** → acción de Playwright (`click`, `fill`, `press`)
+   - **Selectores** → locators del test
+   - **Aserción** → `expect()` statement
+3. Generar un archivo `.spec.ts` por categoría
+
+### Mapeo Specs → Playwright
+
+| Campo en Spec                        | Equivalente Playwright                                      |
+| ------------------------------------ | ----------------------------------------------------------- |
+| `Trigger: Click en #btn`             | `await page.locator('#btn').click()`                        |
+| `Trigger: Submit en #form`           | `await page.locator('#form button[type="submit"]').click()` |
+| `Trigger: Keydown Escape`            | `await page.keyboard.press('Escape')`                       |
+| `Trigger: Scroll > 500px`            | `await page.evaluate(() => window.scrollTo(0, 600))`        |
+| `Precondición: Viewport < 768px`     | `await page.setViewportSize({ width: 375, height: 667 })`   |
+| `Aserción: expect(el).toBeVisible()` | `await expect(page.locator(sel)).toBeVisible()`             |
+
+### Ejemplo: Spec → Test
+
+```
+SPEC:
+  ### MOB-001: Open Mobile Menu
+  - Trigger: Click en #mobile-menu-btn
+  - Precondición: Viewport < 768px
+  - Aserción: expect(menu).toBeVisible()
+```
+
+```typescript
+// Generado automáticamente:
+test("MOB-001: Open Mobile Menu", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/");
+  await page.locator("#mobile-menu-btn").click();
+  await expect(page.locator("#mobile-menu")).toBeVisible();
+  await expect(page.locator("#mobile-menu-btn")).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+});
+```
+
+---
+
+## Fase 1 — Full-Site Crawl con Captura de Errores
+
+Script que navega TODAS las rutas y captura TODO:
+
+```typescript
+// tests/e2e/full-crawl.spec.ts
+import { test, expect } from "@playwright/test";
+
+test.describe("Full-Site Crawl", () => {
+  const routes = ["/"]; // Expand with all routes
+
+  for (const route of routes) {
+    test(`${route} — no errors`, async ({ page }) => {
+      const consoleErrors: string[] = [];
+      const networkErrors: string[] = [];
+
+      page.on("console", (msg) => {
+        if (msg.type() === "error")
+          consoleErrors.push(`[CONSOLE] ${msg.text()}`);
+      });
+      page.on("pageerror", (error) => {
+        consoleErrors.push(`[EXCEPTION] ${error.message}`);
+      });
+      page.on("response", (res) => {
+        if (res.status() >= 400)
+          networkErrors.push(`[${res.status()}] ${res.url()}`);
+      });
+      page.on("requestfailed", (req) => {
+        networkErrors.push(
+          `[FAILED] ${req.url()} — ${req.failure()?.errorText}`,
+        );
+      });
+
+      await page.goto(route, { waitUntil: "networkidle" });
+
+      expect(consoleErrors, `Console errors on ${route}`).toEqual([]);
+      expect(networkErrors, `Network errors on ${route}`).toEqual([]);
+    });
+  }
+
+  test("all anchor links resolve to existing sections", async ({ page }) => {
+    await page.goto("/");
+    const anchors = await page.locator('a[href^="#"]').all();
+    for (const anchor of anchors) {
+      const href = await anchor.getAttribute("href");
+      if (!href || href === "#") continue;
+      await expect(
+        page.locator(href),
+        `Missing target for ${href}`,
+      ).toBeAttached();
+    }
+  });
+
+  test("all buttons have explicit type", async ({ page }) => {
+    await page.goto("/");
+    const buttons = await page.locator("button").all();
+    const missing: string[] = [];
+    for (const btn of buttons) {
+      const type = await btn.getAttribute("type");
+      if (!type)
+        missing.push(
+          `<button> "${(await btn.textContent())?.trim()}" — no type`,
+        );
+    }
+    expect(missing, "Buttons without type").toEqual([]);
+  });
+
+  test("all images have alt text", async ({ page }) => {
+    await page.goto("/");
+    const images = await page.locator("img").all();
+    const missing: string[] = [];
+    for (const img of images) {
+      const alt = await img.getAttribute("alt");
+      if (!alt?.trim())
+        missing.push(`<img src="${await img.getAttribute("src")}"> — no alt`);
+    }
+    expect(missing, "Images without alt").toEqual([]);
+  });
+});
+```
+
+---
+
+## Fase 2 — Error Log Generation
+
+Después de ejecutar tests, documentar TODOS los errores en `error-log.md`:
+
+```markdown
+# Error Log — [Proyecto]
+
+> Generado: [fecha]
+> Tests ejecutados: [N] | Pasados: [N] ✅ | Fallidos: [N] ❌
+
+### ERR-001: [Título]
+
+- **Severidad**: 🔴 Crítico | 🟡 Medio | 🟢 Bajo
+- **Tipo**: Console | Network | Logic | A11y | Missing Attribute
+- **Ubicación**: `src/components/File.astro:L45`
+- **Spec**: `MOB-001`
+- **Error detectado**: Descripción del error
+- **Comportamiento esperado**: Lo que debería pasar
+- **Sugerencia de fix**: Cómo corregirlo
+```
+
+> [!TIP]
+> Consulta [error-log-template.md](references/error-log-template.md) para el template completo y el helper de generación automática.
 
 ## Testing Stack
 
@@ -467,9 +660,11 @@ describe("truncate", () => {
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
+    "test:crawl": "playwright test tests/e2e/full-crawl.spec.ts",
     "test:visual": "playwright test tests/e2e/visual.spec.ts",
     "test:visual:update": "playwright test tests/e2e/visual.spec.ts --update-snapshots",
-    "test:all": "vitest run && playwright test"
+    "test:all": "vitest run && playwright test",
+    "test:report": "playwright test --reporter=html && playwright show-report"
   }
 }
 ```
@@ -478,21 +673,42 @@ describe("truncate", () => {
 
 ```
 Before Launch:
+  Phase 0 — Specs
+  [ ] specs-funcionales.md exists and is up to date
+  [ ] All INT-XXX specs have corresponding .spec.ts tests
+
+  Phase 1 — Crawl
+  [ ] Full-site crawl passes (0 console errors)
+  [ ] Full-site crawl passes (0 network errors)
+  [ ] All anchor links resolve to existing sections
+  [ ] All buttons have explicit type attribute
+  [ ] All images have alt text
+
+  Phase 2 — Unit + Integration
   [ ] All Vitest unit tests pass
   [ ] Zod schemas validated with edge cases
   [ ] API mocks cover: success, error, empty, network failure
+  [ ] Coverage: critical utils >= 80%
+
+  Phase 3 — E2E
   [ ] E2E: Contact form happy path passes
   [ ] E2E: Navigation to all sections works
   [ ] E2E: Mobile menu toggle works
   [ ] E2E: Skip-to-content link works
+
+  Phase 4 — Visual + Performance
   [ ] Visual regression: baseline screenshots created
   [ ] Visual regression: desktop + mobile match design
   [ ] Performance: page loads < 3s
   [ ] Performance: CLS < 0.1
-  [ ] Coverage: critical utils >= 80%
+
+  Phase 5 — Output
+  [ ] error-log.md generated (or confirmed 0 errors)
+  [ ] error-log.md sent to skill-auto-fixer if errors > 0
 ```
 
 ## Resources
 
 - **[playwright-recipes.md](references/playwright-recipes.md)**: Advanced Playwright patterns — network interception, multi-page flows, accessibility testing, and CI configuration.
 - **[vitest-patterns.md](references/vitest-patterns.md)**: Vitest mocking strategies, snapshot testing, timer mocking, and testing async code.
+- **[error-log-template.md](references/error-log-template.md)**: Template para `error-log.md`, clasificación de errores, ejemplo completo, y helper de generación automática.

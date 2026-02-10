@@ -1,0 +1,82 @@
+{
+  "$schema": "./architecture-manifest.schema.json",
+  "version": "1.0",
+  "project": {
+    "name": "primeraPagina",
+    "description": "Gaming Landing Page with dark theme and premium aesthetics",
+    "industry": "gaming"
+  },
+  "business": {
+    "objective": "sale",
+    "target_audience": {
+      "demographic": "gamers",
+      "age_range": "18-35",
+      "description": "Gamers and NFT collectors looking for premium digital assets"
+    },
+    "conversion_goal": {
+      "primary_cta": "Discover",
+      "secondary_cta": "Create",
+      "kpi": "sales"
+    }
+  },
+  "design": {
+    "tone": "tech_gaming",
+    "color_strategy": "dark",
+    "brand_colors": {
+      "primary": "#6c5ce7",
+      "secondary": "#4361ee",
+      "accent": "#00f0ff"
+    },
+    "typography": {
+      "heading_font": "Outfit",
+      "body_font": "Inter"
+    }
+  },
+  "content": {
+    "assets_available": "stock_only",
+    "copy_ready": true,
+    "structure": {
+      "type": "spa",
+      "navigation_style": "anchor_scroll",
+      "pages": [
+        {
+          "path": "/",
+          "type": "landing",
+          "title": "Home",
+          "sections": [
+            "Navbar",
+            "HeroSection",
+            "PartnersBar",
+            "PopularGames",
+            "ExploreCategories",
+            "TopPlayers",
+            "CTABanner",
+            "Footer"
+          ]
+        }
+      ]
+    }
+  },
+  "tech": {
+    "rendering": "static",
+    "framework": "astro",
+    "styling": "tailwindcss",
+    "islands": {
+      "framework": "none",
+      "components": []
+    },
+    "integrations": {
+      "payments": null,
+      "email": null,
+      "analytics": null,
+      "auth": null,
+      "cms": null
+    }
+  },
+  "metadata": {
+    "created_by": "skill-project-architect",
+    "created_at": "2026-02-10T07:25:00Z",
+    "status": "approved",
+    "_inferred": true
+  }
+}

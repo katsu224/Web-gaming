@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Architecture Manifest",
+  "description": "Source of Truth for the Project Ecosystem",
+  "type": "object",
+  "properties": {
+    "project": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "industry": { "type": "string", "enum": ["gaming", "restaurant", "saas", "ecommerce", "portfolio", "other"] }
+      },
+      "required": ["name", "industry"]
+    },
+    "business": {
+      "type": "object",
+      "properties": {
+        "objective": { "type": "string" },
+        "target_audience": { "type": "object" },
+        "conversion_goal": { "type": "object" }
+      },
+      "required": ["objective"]
+    },
+    "design": {
+      "type": "object",
+      "properties": {
+        "tone": { "type": "string" },
+        "color_strategy": { "type": "string" },
+        "brand_colors": { "type": "object" },
+        "typography": { "type": "object" }
+      },
+      "required": ["tone"]
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "assets_available": { "type": "string", "enum": ["real_photos", "logo_only", "stock_only", "none"] },
+        "copy_ready": { "type": "boolean" },
+        "structure": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string", "enum": ["spa", "mpa"] },
+            "navigation_style": { "type": "string" },
+            "pages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": { "type": "string" },
+                  "type": { "type": "string" },
+                  "title": { "type": "string" },
+                  "sections": { "type": "array", "items": { "type": "string" } }
+                },
+                "required": ["path", "type", "title"]
+              }
+            }
+          },
+          "required": ["type"]
+        },
+        "sections": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["assets_available"]
+    },
+    "tech": {
+      "type": "object",
+      "properties": {
+        "rendering": { "type": "string" },
+        "framework": { "type": "string" },
+        "styling": { "type": "string" },
+        "islands": { "type": "object" },
+        "integrations": { "type": "object" }
+      },
+      "required": ["framework"]
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "created_by": { "type": "string" },
+        "created_at": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["created_by"]
+    }
+  },
+  "required": ["project", "business", "design", "content", "tech", "metadata"]
+}

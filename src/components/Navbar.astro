@@ -23,9 +23,9 @@ const navLinks = [
           <a
             href={link.href}
             class:list={[
-              'text-sm font-medium transition-colors relative',
+              'nav-link text-sm font-medium transition-colors relative',
               link.active
-                ? 'text-white after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-0.5 after:bg-accent-cyan'
+                ? 'active text-white after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-0.5 after:bg-accent-cyan'
                 : 'text-gray-400 hover:text-white',
             ]}
           >
@@ -87,11 +87,91 @@ const navLinks = [
 </header>
 
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  btn?.addEventListener('click', () => {
-    const expanded = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!expanded));
-    menu?.classList.toggle('hidden');
+  document.addEventListener("DOMContentLoaded", () => {
+    const header = document.querySelector("header");
+    const btn = document.getElementById("mobile-menu-btn");
+    const menu = document.getElementById("mobile-menu");
+    const navLinks = document.querySelectorAll('a[href^="#"]');
+    const sections = document.querySelectorAll("section[id]");
+
+    // 1. Mobile Menu Toggle
+    function toggleMenu(force) {
+      const isHidden = menu?.classList.contains("hidden");
+      const shouldShow = force !== undefined ? force : isHidden;
+      
+      menu?.classList.toggle("hidden", !shouldShow);
+      btn?.setAttribute("aria-expanded", String(shouldShow));
+      document.body.style.overflow = shouldShow ? "hidden" : "";
+    }
+
+    btn?.addEventListener("click", () => toggleMenu());
+
+    // 2. Close Menu on Link Click & Smooth Scroll
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        // Close menu
+        toggleMenu(false);
+        
+        // Allow default smooth scroll (CSS scroll-behavior handles it)
+        // Just update active state immediately for perceived speed
+        navLinks.forEach(l => removeActive(l));
+        addActive(link);
+      });
+    });
+
+    // 3. Close on Click Outside
+    document.addEventListener("click", (e) => {
+      if (!header?.contains(e.target) && !menu?.classList.contains("hidden")) {
+        toggleMenu(false);
+      }
+    });
+
+    // 4. Scroll Spy & Sticky Header
+    const activeClasses = ["active", "text-white", "after:absolute", "after:bottom-[-4px]", "after:left-0", "after:w-full", "after:h-0.5", "after:bg-accent-cyan"];
+    const inactiveClasses = ["text-gray-400", "hover:text-white"];
+
+    function addActive(el) {
+      el.classList.remove(...inactiveClasses);
+      el.classList.add(...activeClasses);
+    }
+
+    function removeActive(el) {
+      el.classList.remove(...activeClasses);
+      el.classList.add(...inactiveClasses);
+    }
+
+    function onScroll() {
+      // Sticky Header Background
+      if (window.scrollY > 20) {
+        header?.classList.add("bg-dark-900/95", "backdrop-blur-xl", "shadow-lg");
+        header?.classList.remove("bg-dark-900/80");
+      } else {
+        header?.classList.remove("bg-dark-900/95", "backdrop-blur-xl", "shadow-lg");
+        header?.classList.add("bg-dark-900/80");
+      }
+
+      // Scroll Spy
+      let currentId = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (scrollY >= sectionTop - 100) {
+          currentId = section.getAttribute("id");
+        }
+      });
+
+      if (currentId) {
+        navLinks.forEach(link => {
+          const href = link.getAttribute("href");
+          if (href === `#${currentId}`) {
+            addActive(link);
+          } else {
+            removeActive(link);
+          }
+        });
+      }
+    }
+
+    window.addEventListener("scroll", onScroll);
+    onScroll(); // Init
   });
 </script>

@@ -6,7 +6,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test:e2e": "playwright test",
+    "test:crawl": "playwright test tests/e2e/full-crawl.spec.ts",
+    "test:report": "playwright show-report"
   },
   "dependencies": {
     "@astrojs/tailwind": "^6.0.2",
@@ -15,5 +18,8 @@
     "@unpic/astro": "^1.0.2",
     "astro": "^5.17.1",
     "tailwindcss": "^3.4.19"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
   }
 }
